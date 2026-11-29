@@ -1,6 +1,6 @@
 # Inventario ORM — API + frontend
 
-Proyecto SENA con una **API REST en Flask/SQLAlchemy** para productos, categorías y entradas, y un **frontend en Next.js** que consume esa API con operaciones CRUD.
+**API REST en Flask/SQLAlchemy** para productos, categorías y entradas, y un **frontend en Next.js** que consume esa API con operaciones CRUD.
 
 ## Tecnologías
 
@@ -77,4 +77,4 @@ Cada una soporta `GET`, `GET /id`, `POST`, `PUT /id` y `DELETE /id`. Puedes prob
 - No subir `venv`, `node_modules`, `.next` ni archivos `.env*`.
 - Las capturas de evidencia están en `evidencias/`.
 
-**Autor:** proyecto realizado como actividad del SENA.
+**Autor:** IAMEDINA
