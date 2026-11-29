@@ -1,172 +1,80 @@
-# API de Inventario (ORM)
+# Inventario ORM — API + frontend
 
-API REST desarrollada con **Flask** y **SQLAlchemy** para gestionar productos, categorías y entradas de inventario. Incluye documentación interactiva con **Swagger** (Flasgger) y una colección de **Postman** para probar los endpoints.
+Proyecto SENA con una **API REST en Flask/SQLAlchemy** para productos, categorías y entradas, y un **frontend en Next.js** que consume esa API con operaciones CRUD.
 
 ## Tecnologías
 
-- Python 3
-- Flask 3
-- Flask-SQLAlchemy (ORM)
-- MySQL + PyMySQL
-- Flasgger (Swagger UI)
-- Flask-CORS
-- Postman (colección de pruebas)
+- Backend: Python, Flask, SQLAlchemy, MySQL, Flasgger (Swagger), Flask-CORS.
+- Frontend: Next.js 16, React 19, Tailwind CSS 4.
+- Pruebas: Postman (colección `postman/`).
 
-## Estructura del proyecto
+## Estructura
 
 ```
 ORM/
-├── backend/
-│   ├── main.py                 # Punto de entrada de la aplicación
-│   ├── requeriments.txt        # Dependencias del proyecto
-│   └── app/
-│       ├── common/             # Configuración y manejo de errores
-│       ├── controller/         # Blueprints y rutas (endpoints)
-│       ├── models/             # Modelos ORM (Producto, Categoria, Entrada)
-│       └── services/           # Lógica de negocio y acceso a datos
-├── frontend/                   # (pendiente)
-└── postman/                    # Recursos de Postman
+├── backend/     # API Flask (main.py, app/)
+├── frontend/    # Next.js (app/, components/, services/, lib/)
+├── postman/     # Colección y entorno de pruebas
+└── evidencias/  # Capturas del frontend en claro/oscuro
 ```
 
-## Requisitos previos
+## Puesta en marcha
 
-- Python 3.10 o superior
-- MySQL en ejecución
-- Base de datos creada:
+**1. Base de datos**
 
 ```sql
 CREATE DATABASE db_products CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-## Instalación
+Ajusta usuario, clave y host en `backend/app/common/config.py`.
+
+**2. Backend**
 
 ```powershell
 cd backend
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requeriments.txt
-```
-
-En Linux/macOS la activación del entorno es:
-
-```bash
-source venv/bin/activate
-```
-
-## Configuración de la base de datos
-
-Los datos de conexión están en `backend/app/common/config.py`:
-
-```python
-USER = "root"
-PASSWORD = "root"
-HOST = "localhost"
-DATABASE = "db_products"
-```
-
-Ajusta esos valores según tu instalación local de MySQL. Las tablas se crean automáticamente al iniciar la aplicación (`db.create_all()`).
-
-## Ejecución
-
-Desde la carpeta `backend`:
-
-```powershell
 python main.py
 ```
 
-La API queda disponible en:
+Queda en <http://127.0.0.1:5000>. Swagger: <http://127.0.0.1:5000/apidocs>.
 
-- API: <http://localhost:5000>
-- Documentación Swagger: <http://localhost:5000/apidocs>
+**3. Frontend**
 
-## Endpoints
-
-### Generales
-
-| Método | Ruta | Descripción |
-| ------ | ---- | ----------- |
-| GET | `/` | Verifica que la API esté funcionando |
-
-### Productos
-
-| Método | Ruta | Descripción |
-| ------ | ---- | ----------- |
-| GET | `/products` | Lista todos los productos |
-| GET | `/products/<id>` | Consulta un producto por ID |
-| POST | `/products` | Crea un producto |
-| PUT | `/products/<id>` | Actualiza un producto |
-| DELETE | `/products/<id>` | Elimina un producto |
-
-Ejemplo de creación:
-
-```json
-{
-  "nombre": "Manzana",
-  "descripcion": "Manzana Chilena",
-  "precio": 10.5,
-  "categoria_id": 1,
-  "stock_min": 5,
-  "disponible": true
-}
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
-### Categorías
+Abre <http://localhost:3000>. Si el backend está en otra dirección, copia `env.example` a `.env.local` y cambia `NEXT_PUBLIC_API_URL`.
 
-| Método | Ruta | Descripción |
-| ------ | ---- | ----------- |
-| GET | `/categorias` | Lista todas las categorías |
-| GET | `/categorias/<id>` | Consulta una categoría por ID |
-| POST | `/categorias` | Crea una categoría |
-| PUT | `/categorias/<id>` | Actualiza una categoría |
-| DELETE | `/categorias/<id>` | Elimina una categoría |
+## Cómo usar el frontend
 
-Ejemplo de creación:
+- Cambia entre **Productos**, **Categorías** y **Entradas** con las pestañas.
+- **Agregar**, **Editar** y **Eliminar** funcionan para las tres entidades; la eliminación pide confirmación dentro de la app.
+- El **buscador** filtra la tabla y las **cabeceras** ordenan las columnas.
+- Los errores de validación aparecen bajo cada campo y los avisos abajo a la derecha.
+- El botón **sol/luna** cambia entre modo claro y oscuro y recuerda la elección.
+- `?tema=oscuro` o `?tema=claro` fuerza el tema (útil para capturas).
 
-```json
-{
-  "nombre": "Electrónica",
-  "descripcion": "Productos electrónicos"
-}
-```
+Si el backend no responde, la tabla muestra el error con un botón **Reintentar**.
 
-### Entradas
+## API
 
-| Método | Ruta | Descripción |
-| ------ | ---- | ----------- |
-| GET | `/entradas` | Lista todas las entradas |
-| GET | `/entradas/<id>` | Consulta una entrada por ID |
-| POST | `/entradas` | Registra una entrada |
-| PUT | `/entradas/<id>` | Actualiza una entrada |
-| DELETE | `/entradas/<id>` | Elimina una entrada |
+| Entidad | Rutas |
+| ------- | ----- |
+| Productos | `/products` |
+| Categorías | `/categorias` |
+| Entradas | `/entradas` |
 
-Ejemplo de creación:
+Cada una soporta `GET`, `GET /id`, `POST`, `PUT /id` y `DELETE /id`. Puedes probarlas desde Swagger o importando la colección de `postman/` con `base_url = http://127.0.0.1:5000`.
 
-```json
-{
-  "entra_producto_id": 1,
-  "entra_cantidad": 10,
-  "entra_factura": "FAC-001",
-  "entra_stand": "A1",
-  "entra_ubicacion": "Bodega Central"
-}
-```
+## Notas
 
-## Códigos de respuesta
+- Las tablas se crean automáticamente al iniciar el backend.
+- No subir `venv`, `node_modules`, `.next` ni archivos `.env*`.
+- Las capturas de evidencia están en `evidencias/`.
 
-| Código | Significado |
-| ------ | ----------- |
-| 200 | Operación exitosa |
-| 201 | Recurso creado |
-| 400 | Solicitud incorrecta o datos faltantes |
-| 404 | Recurso no encontrado |
-| 409 | Conflicto (por ejemplo, eliminar un producto con entradas asociadas) |
-| 422 | Validación fallida |
-| 500 | Error interno del servidor |
-
-## Colección de Postman
-
-La carpeta `postman/` contiene los recursos del workspace (colecciones, entornos, mocks y specs). Puedes abrirlos directamente desde Postman o ejecutarlos con la CLI de Postman.
-
-## Autor
-
-Proyecto desarrollado como parte de la formación del **SENA**.
+**Autor:** proyecto realizado como actividad del SENA.

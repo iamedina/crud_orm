@@ -10,6 +10,7 @@ export class ApiError extends Error {
 const MENSAJES = {
     400: 'Solicitud incorrecta: revise los datos enviados.',
     404: 'El registro no existe.',
+    409: 'El registro tiene datos relacionados y no puede eliminarse.',
     422: 'Los datos no son válidos.',
     500: 'Error del servidor. Si intenta eliminar, el registro puede tener datos relacionados.'
 };
@@ -22,8 +23,7 @@ async function peticion(ruta, { method = 'GET', body } = {}) {
             body: body ? JSON.stringify(body) : undefined
         });
     } catch {
-        throw new ApiError(`Sin respuesta del backend (${API_URL}). Verifique que esté en ejecución; si intentaba
- eliminar, el registro puede tener datos relacionados.`, 0);
+        throw new ApiError(`Sin respuesta del backend (${API_URL}). Verifique que esté encendido.`, 0);
     }
     let datos = null;
     try { datos = await resp.json(); } catch { /* respuesta sin JSON */ }

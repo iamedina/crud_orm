@@ -8,10 +8,13 @@ export default function Inicio() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
+    const parametro = new URLSearchParams(window.location.search).get('tema');
     const guardado = localStorage.getItem('tema');
-    const oscuro = guardado
-      ? guardado === 'oscuro'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const oscuro = parametro === 'oscuro' || parametro === 'claro'
+      ? parametro === 'oscuro'
+      : guardado
+        ? guardado === 'oscuro'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
     setDark(oscuro);
     document.documentElement.classList.toggle('dark', oscuro);
   }, []);
@@ -34,6 +37,7 @@ export default function Inicio() {
                 <button
                   key={clave}
                   type="button"
+                  aria-current={actual === clave ? 'page' : undefined}
                   className={`rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-sky-400 ${
                     actual === clave
                       ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
